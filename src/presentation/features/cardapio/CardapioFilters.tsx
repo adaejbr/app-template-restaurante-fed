@@ -11,14 +11,27 @@ export interface CardapioFiltersProps {
 
 export const filterProducts = (
   products: Product[],
-  _selectedCategoryId: string | null,
-  _searchTerm: string
+  selectedCategoryId: string | null,
+  searchTerm: string
 ): Product[] => {
-  // TODO:
-  // 1. Normalizar _searchTerm (trim + toLowerCase)
-  // 2. Filtrar por categoryId quando _selectedCategoryId !== null
-  // 3. Filtrar por nome ou descrição contendo o termo buscado
-  return products
+  const normalizedTerm = searchTerm.trim().toLowerCase()
+  let filteredProducts = products
+
+  if (selectedCategoryId !== null) {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.categoryId === selectedCategoryId
+    )
+  }
+
+  if (normalizedTerm !== '') {
+    filteredProducts = filteredProducts.filter(
+      (product) =>
+        product.name.toLowerCase().includes(normalizedTerm) ||
+        product.description.toLowerCase().includes(normalizedTerm)
+    )
+  }
+
+  return filteredProducts
 }
 
 export const CardapioFilters = ({
