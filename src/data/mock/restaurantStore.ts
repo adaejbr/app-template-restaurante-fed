@@ -46,15 +46,20 @@ const createItems = (
   products: RestaurantData['products']
 ): OrderItem[] =>
   items.map((item) => {
-    if (!Number.isFinite(item.quantity) || item.quantity <= 0) {
-      throw new Error('A quantidade do item deve ser maior que zero.')
-    }
-
     const product = products.find(
       (candidate) => candidate.id === item.productId
     )
+    
     if (!product) {
       throw new Error(`Produto não encontrado: ${item.productId}`)
+    }
+
+    if (product.active === false) {
+      throw new Error('O produto está desativado.')
+    }
+
+    if (!Number.isFinite(item.quantity) || item.quantity <= 0) {
+      throw new Error('A quantidade do item deve ser maior que zero.')
     }
 
     if (product.stockQuantity <= 0) {
@@ -142,7 +147,7 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
   editOrder: (orderId, changes) => {
     const state = get()
     const order = state.orders.find((candidate) => candidate.id === orderId)
-    if (!order || order.status === 'Cancelado' || order.status === 'Entregue') {
+    if (!order || order.status !== 'Em Andamento') {
       throw new Error(`Pedido editável não encontrado: ${orderId}`)
     }
     if (changes.items && changes.items.length === 0) {

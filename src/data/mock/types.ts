@@ -29,6 +29,7 @@ export interface Product {
   unit: string
   stockQuantity: number
   lowStockThreshold: number
+  active?: boolean
 }
 
 export interface DiningTable {
