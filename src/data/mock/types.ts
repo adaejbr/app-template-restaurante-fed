@@ -35,12 +35,15 @@ export interface DiningTable {
   id: string
   name: string
   seats: number
+  area?: string | null
+  active: boolean
 }
 
 export interface Customer {
   id: string
   name: string
   phone: string
+  cpf?: string
 }
 
 export interface PaymentMethod {
