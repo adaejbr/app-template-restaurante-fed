@@ -1,4 +1,4 @@
-import create from 'zustand'
+import { create } from 'zustand'
 
 import { createInitialRestaurantData } from './fixtures'
 import type {
@@ -68,6 +68,9 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
     const state = get()
     if (!state.tables.some((table) => table.id === tableId)) {
       throw new Error(`Mesa não encontrada: ${tableId}`)
+    }
+    if (!state.tables.some((table) => table.id === tableId && table.active)) {
+      throw new Error('Esta mesa está inativa e não pode receber comandas.')
     }
     if (!state.customers.some((customer) => customer.id === customerId)) {
       throw new Error(`Cliente não encontrado: ${customerId}`)
@@ -213,10 +216,16 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
       throw new Error(`Comanda ativa não encontrada: ${tabId}`)
     }
     if (
-      !state.paymentMethods.some(
-        (method) => method.id === paymentMethodId
+      state.orders.some(
+        (order) =>
+          order.tabId === tabId &&
+          order.status !== 'Entregue' &&
+          order.status !== 'Cancelado'
       )
     ) {
+      throw new Error('Conclua os pedidos em aberto antes de fechar a comanda.')
+    }
+    if (!state.paymentMethods.some((method) => method.id === paymentMethodId)) {
       throw new Error(`Forma de pagamento não encontrada: ${paymentMethodId}`)
     }
 

@@ -5,6 +5,7 @@ export type TabStatus = 'Aberta' | 'Pedindo a conta' | 'Fechada'
 export type OrderStatus =
   | 'Em Andamento'
   | 'Pendente'
+  | 'Pronto'
   | 'Entregue'
   | 'Cancelado'
 
@@ -35,6 +36,8 @@ export interface DiningTable {
   id: string
   name: string
   seats: number
+  area?: string | null
+  active: boolean
 }
 
 export interface Customer {
@@ -74,6 +77,7 @@ export interface Order {
   notes: string
   status: OrderStatus
   createdAt: string
+  expectedReadyAt?: string | null
 }
 
 export interface RestaurantData {

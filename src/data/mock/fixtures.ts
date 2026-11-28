@@ -108,11 +108,21 @@ export const mockProducts: Product[] = [
 ]
 
 export const mockTables: DiningTable[] = [
-  { id: 'table-1', name: 'Mesa 1', seats: 2 },
-  { id: 'table-2', name: 'Mesa 2', seats: 4 },
-  { id: 'table-3', name: 'Mesa 3', seats: 4 },
-  { id: 'table-4', name: 'Mesa 4', seats: 6 },
-  { id: 'table-5', name: 'Mesa 5', seats: 2 },
+  { id: 'table-1', name: 'Mesa 1', seats: 2, area: 'Salão', active: true },
+  { id: 'table-2', name: 'Mesa 2', seats: 4, area: 'Salão', active: true },
+  { id: 'table-3', name: 'Mesa 3', seats: 4, area: 'Varanda', active: true },
+  { id: 'table-4', name: 'Mesa 4', seats: 6, area: 'Salão', active: true },
+  { id: 'table-5', name: 'Mesa 5', seats: 2, area: 'Varanda', active: true },
+  { id: 'table-10', name: 'Mesa 10', seats: 4, area: null, active: true },
+  { id: 'table-6', name: 'Mesa 6', seats: 2, area: 'Varanda', active: true },
+  { id: 'table-12', name: 'Mesa 12', seats: 4, area: 'Salão', active: true },
+  {
+    id: 'table-99',
+    name: 'Mesa 99',
+    seats: 2,
+    area: 'Depósito',
+    active: false,
+  },
 ]
 
 export const mockCustomers: Customer[] = [
@@ -167,7 +177,7 @@ export const mockTabs: Tab[] = [
     id: 'tab-demo-401',
     tableId: 'table-4',
     customerId: 'customer-final',
-    status: 'Aberta',
+    status: 'Pedindo a conta',
     paymentMethodId: null,
     openedAt: '2026-11-28T12:00:00.000Z',
     closedAt: null,
@@ -199,6 +209,7 @@ export const mockOrders: Order[] = [
     status: 'Em Andamento',
     notes: 'Servir as bebidas primeiro.',
     createdAt: '2026-11-28T11:35:00.000Z',
+    expectedReadyAt: '2026-11-28T12:05:00.000Z',
     items: [
       {
         id: 'item-demo-201a-1',
@@ -288,7 +299,7 @@ export const mockOrders: Order[] = [
   {
     id: 'order-demo-402',
     tabId: 'tab-demo-402',
-    status: 'Pendente',
+    status: 'Pronto',
     notes: 'Verificar ponto antes de enviar.',
     createdAt: '2026-11-28T12:12:00.000Z',
     items: [

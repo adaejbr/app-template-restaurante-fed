@@ -19,12 +19,12 @@ Na aplicação, use também a rota [`/documentacao`](http://localhost:5173/docum
 | Estrutura React | Implementada | Projeto criado com Vite, React, TypeScript e Tailwind CSS |
 | Login | Protótipo implementado | Formulário com validação existe; fluxo com API ainda depende do back-end |
 | Autenticação | Protótipo implementado | Estado persistido com Zustand e envio de token no Axios |
-| Roteamento | Base implementada | Páginas de login e design system; proteção de rota preparada |
+| Roteamento | Implementado para o MVP | Design system, login, mapa e visão inicial de mesa |
 | Dados mockados | Base implementada | Fixtures e operações locais compartilhadas em `src/data/mock/` |
-| Mapa de mesas | Não implementado | Existe apenas no protótipo |
-| Comandas e pedidos | Não implementados | Requisitos e protótipos estão documentados |
+| Mapa de mesas | Implementado com mocks | `/mesas`: status, contagens, busca, filtros e ordenação natural |
+| Comandas e pedidos | Apoio ao mapa com mocks | `/mesas/:tableId`: lista expansível e modelos iniciais de abertura e fechamento para continuidade nas próximas tarefas |
 | Estoque | Não implementado | Identidade visual e estados estão definidos |
-| Testes automatizados | Ainda não configurados no projeto | Vitest e Testing Library estão instalados, mas não há script nem testes |
+| Testes automatizados | Configurados | Vitest e Testing Library cobrem mocks, regras do mapa e navegação |
 
 ## Protótipos
 
@@ -92,14 +92,15 @@ Não é necessário executar `npm install` novamente enquanto as dependências n
 | `npm run build` | Verifica o TypeScript e gera os arquivos de produção |
 | `npm run preview` | Exibe localmente a versão gerada pelo build |
 | `npm run lint` | Procura problemas no código com Oxlint |
+| `npm test` | Executa os testes de regras, mocks e interface |
 | `npm run build && npm run preview` | Valida a compilação e abre uma prévia da versão final |
 
 ### Testes
 
-Vitest e Testing Library já estão instalados. Como ainda não existe script `test` nem arquivos de teste no projeto, execute testes adicionados pelo terminal com:
+Execute a suíte com Vitest e Testing Library:
 
 ```bash
-npx vitest run
+npm test
 ```
 
 Para acompanhar testes enquanto desenvolve:
@@ -126,7 +127,23 @@ Edite categorias, produtos, mesas, clientes, formas de pagamento, comandas e ped
 
 Use `useRestaurantStore` de `src/data/mock` para ler e alterar os dados compartilhados. As operações cobrem abertura e fechamento de comandas, pedidos, status e cancelamentos. Os seletores em `src/data/mock/selectors.ts` calculam totais, contagem de comandas, estados de mesa e disponibilidade de estoque.
 
-O estado é compartilhado durante a sessão e não é persistido. `resetDemoData()` restaura as fixtures. Essa camada não faz chamadas HTTP e não substitui nem integra as telas operacionais, ainda não implementadas.
+O estado é compartilhado durante a sessão e não é persistido. `resetDemoData()` restaura as fixtures. Essa camada não faz chamadas HTTP; as telas do MVP consomem o mesmo estado compartilhado.
+
+O mapa em `/mesas` usa essa mesma fonte. As mesas possuem `area` opcional e `active`; há uma mesa inativa e uma sem área nas fixtures. O status e a contagem são derivados das comandas, incluindo comandas sem pedidos. `Pedindo a conta` tem prioridade visual sobre `Ocupada`; a última comanda fechada libera a mesa. Abrir comanda em mesa inativa e fechar com pedidos em andamento ou pendentes são operações bloqueadas localmente.
+
+A busca, área e status ficam na URL e são preservados ao voltar da mesa. A visão inicial permite usar clientes existentes ou `Consumidor Final`. Cadastro de clientes, edição de mesas e fluxo de lançamento de pedidos pertencem às próximas tarefas. Os IDs textuais e status do mock aceito são mantidos; a integração futura com os DTOs do backend exigirá mapeamento próprio.
+
+O mapa agrupa tiles por área e mantém a ordenação natural dentro de cada seção. Mesas livres usam contorno neutro; ocupadas recebem tint azul; contas solicitadas usam o token âmbar `status.conta`, compartilhado com as comandas. O filtro selecionado é neutro e cada chip mostra a contagem correspondente à busca e à área, independentemente do status selecionado. Um alerta no topo permite filtrar as mesas pedindo conta.
+
+A busca é aberta pelo ícone do cabeçalho e aceita identificação da mesa ou cliente com comanda ativa; o filtro de área fica nesse painel. Tiles ocupados mostram valor parcial, tempo e contagem explícita de comandas, sem badge zerado. O total considera somente comandas ativas e respeita cancelamentos. A ocupação é atualizada a cada minuto.
+
+Pedidos podem ter `expectedReadyAt` opcional no mock. O ponto vermelho aparece somente quando esse prazo venceu e o pedido ainda está pendente ou em preparo, com algum item não cancelado. Tempo de ocupação, pedidos sem previsão, prontos, entregues, cancelados e comandas fechadas não geram esse alerta. Há um exemplo na Mesa 2; a definição desse prazo na integração real depende do backend.
+
+A página da mesa usa uma lista compacta: conta solicitada primeiro, pedidos `Pronto` para servir em seguida e pedidos `Pendente` ou `Em Andamento` na cozinha depois. O tempo de ocupação vem da comanda ativa mais antiga. A tag abaixo do menu mostra o status atual da mesa com as cores do design system. `Nova comanda` fica no rodapé fixo; tocar em um card expande o conteúdo completo na própria lista, sem mudar a URL. O cabeçalho da comanda permite recolher o card. O menu da mesa contém apenas as ações existentes, sem transferência ou junção nesta etapa.
+
+`Pronto` é diferente de `Entregue`: aparece nos segmentos da lista, mas o fechamento continua bloqueado até a entrega. A Mesa 4 demonstra uma conta solicitada e uma comanda pronta para servir. O resumo ganha destaque somente quando há múltiplas comandas.
+
+> **Fechamento de conta: modelo inicial.** A seleção de pagamento, confirmação e atualização local foram deixadas como base para a [Tarefa 11 / issue #23](https://github.com/adaejbr/app-template-restaurante-fed/issues/23). Este fluxo usa somente mocks e não representa a entrega completa dessa issue. A abertura simplificada e a lista de comandas também servem de apoio à continuidade das issues #17 e #18.
 
 ## Estrutura principal
 
@@ -215,7 +232,7 @@ Exemplo:
 
 ### Roteamento
 
-Rotas ficam em `src/App.tsx`. A rota protegida está preparada com `PrivateRoute`, mas a página inicial permanece pública enquanto o fluxo de autenticação não está concluído.
+Rotas ficam em `src/App.tsx`. As telas do MVP permanecem públicas, sem dependência do login. O design system continua em `/`; use o item Mesas da navegação para abrir o mapa em `/mesas`.
 
 Nomes de rota devem usar palavras em minúsculas, como `/login`, `/mesas` e `/comandas`.
 
