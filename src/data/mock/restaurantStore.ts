@@ -1,6 +1,14 @@
 import { create } from 'zustand'
 
 import { createInitialRestaurantData } from './fixtures'
+import {
+  EstoqueInsuficienteError,
+  TransicaoInvalidaError,
+  podeEditarPedido,
+  podeMudarStatus,
+  somarQuantidadePorProduto,
+  verificarFaltaEstoque,
+} from './regrasPedido'
 import type {
   ActiveOrderStatus,
   NewOrderInput,
@@ -21,6 +29,8 @@ export interface RestaurantActions {
     changes: Partial<Pick<NewOrderInput, 'items' | 'notes'>>
   ) => void
   updateOrderStatus: (orderId: string, status: ActiveOrderStatus) => void
+  confirmarPedido: (pedidoId: string) => Order
+  entregarPedido: (pedidoId: string) => Order
   cancelOrderItem: (orderId: string, itemId: string) => void
   cancelOrder: (orderId: string) => void
   closeTab: (tabId: string, paymentMethodId: string) => void
@@ -117,7 +127,7 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
       tabId,
       items: createItems(items, state.products),
       notes,
-      status: 'Pendente',
+      status: 'Em Andamento',
       createdAt: new Date().toISOString(),
     }
 
@@ -128,7 +138,7 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
   editOrder: (orderId, changes) => {
     const state = get()
     const order = state.orders.find((candidate) => candidate.id === orderId)
-    if (!order || order.status === 'Cancelado' || order.status === 'Entregue') {
+    if (!order || !podeEditarPedido(order.status)) {
       throw new Error(`Pedido editável não encontrado: ${orderId}`)
     }
     if (changes.items && changes.items.length === 0) {
@@ -153,21 +163,65 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
   },
 
   updateOrderStatus: (orderId, status) => {
-    const order = get().orders.find((candidate) => candidate.id === orderId)
-    if (!order || order.status === 'Cancelado') {
-      throw new Error(`Pedido ativo não encontrado: ${orderId}`)
+    if (status === 'Pendente') {
+      get().confirmarPedido(orderId)
+    } else if (status === 'Entregue') {
+      get().entregarPedido(orderId)
+    } else {
+      throw new Error(`Não é permitido voltar o pedido para "${status}".`)
+    }
+  },
+
+  confirmarPedido: (pedidoId) => {
+    const pedido = get().orders.find((candidato) => candidato.id === pedidoId)
+    if (!pedido) {
+      throw new Error(`Pedido não encontrado: ${pedidoId}`)
+    }
+    if (!podeMudarStatus(pedido.status, 'Pendente')) {
+      throw new TransicaoInvalidaError(pedido.status, 'Pendente')
     }
 
+    const confirmado: Order = { ...pedido, status: 'Pendente' }
     set((state) => ({
-      orders: state.orders.map((candidate) =>
-        candidate.id === orderId ? { ...candidate, status } : candidate
+      orders: state.orders.map((candidato) =>
+        candidato.id === pedidoId ? confirmado : candidato
       ),
     }))
+    return confirmado
+  },
+
+  entregarPedido: (pedidoId) => {
+    const state = get()
+    const pedido = state.orders.find((candidato) => candidato.id === pedidoId)
+    if (!pedido) {
+      throw new Error(`Pedido não encontrado: ${pedidoId}`)
+    }
+    if (!podeMudarStatus(pedido.status, 'Entregue')) {
+      throw new TransicaoInvalidaError(pedido.status, 'Entregue')
+    }
+
+    const faltas = verificarFaltaEstoque(pedido, state.products)
+    if (faltas.length > 0) {
+      throw new EstoqueInsuficienteError(faltas)
+    }
+
+    const usados = somarQuantidadePorProduto(pedido)
+    const entregue: Order = { ...pedido, status: 'Entregue' }
+    set((atual) => ({
+      products: atual.products.map((produto) => ({
+        ...produto,
+        stockQuantity: produto.stockQuantity - (usados.get(produto.id) ?? 0),
+      })),
+      orders: atual.orders.map((candidato) =>
+        candidato.id === pedidoId ? entregue : candidato
+      ),
+    }))
+    return entregue
   },
 
   cancelOrderItem: (orderId, itemId) => {
     const order = get().orders.find((candidate) => candidate.id === orderId)
-    if (!order || order.status === 'Cancelado') {
+    if (!order || order.status === 'Cancelado' || order.status === 'Entregue') {
       throw new Error(`Pedido ativo não encontrado: ${orderId}`)
     }
     if (!order.items.some((item) => item.id === itemId)) {

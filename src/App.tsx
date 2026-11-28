@@ -4,6 +4,8 @@ import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
 import MesasPage from '@/presentation/features/mesas/MesasPage'
 import { CardapioPage } from '@/presentation/features/cardapio/pages/CardapioPage'
+import FechamentoComandaDemoPage from '@/presentation/pages/FechamentoComandaDemoPage'
+import PedidosPage from '@/presentation/pages/PedidosPage'
 import { AppHeader } from '@/presentation/components/layout/AppHeader'
 
 const DocumentationRoute = () => {
@@ -37,6 +39,8 @@ function AppContent() {
             <Route path="/documentacao" element={<DocumentationRoute />} />
             <Route path="/mesas" element={<MesasPage />} />
             <Route path="/cardapio" element={<CardapioPage />} />
+            <Route path="/comandas" element={<FechamentoComandaDemoPage />} />
+            <Route path="/pedidos" element={<PedidosPage />} />
             <Route path="/" element={<DesignSystemPage />} />
           </Routes>
         </main>
