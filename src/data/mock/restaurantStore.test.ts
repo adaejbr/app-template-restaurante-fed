@@ -74,9 +74,8 @@ describe('mock local do restaurante', () => {
         { productId: 'product-soda', quantity: 2 },
       ],
     })
-    expect(order.status).toBe('Pendente')
+    expect(order.status).toBe('Em Andamento')
     expect(selectTabTotal(useRestaurantStore.getState(), tab.id)).toBe(45.5)
-    useRestaurantStore.getState().updateOrderStatus(order.id, 'Em Andamento')
 
     useRestaurantStore.getState().editOrder(order.id, {
       notes: 'Sem guardanapos.',

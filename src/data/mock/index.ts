@@ -18,5 +18,14 @@ export {
   selectTabTotal,
   selectTableStatus,
 } from './selectors'
+export {
+  EstoqueInsuficienteError,
+  TransicaoInvalidaError,
+  obterProximoStatus,
+  podeEditarPedido,
+  podeMudarStatus,
+  verificarFaltaEstoque,
+} from './regrasPedido'
+export type { FaltaEstoque } from './regrasPedido'
 export { useRestaurantStore } from './restaurantStore'
 export type * from './types'
