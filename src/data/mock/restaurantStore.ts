@@ -32,6 +32,12 @@ export type RestaurantStore = RestaurantData & RestaurantActions
 const defaultCustomerId = 'customer-final'
 let nextGeneratedId = 0
 
+const allowedTransitions: Record<ActiveOrderStatus, ActiveOrderStatus[]> = {
+    'Em Andamento': ['Pendente'],
+    Pendente: ['Entregue'],
+    Entregue: [],
+}
+
 const createId = (prefix: string): string =>
   `${prefix}-${Date.now()}-${++nextGeneratedId}`
 
@@ -117,7 +123,7 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
       tabId,
       items: createItems(items, state.products),
       notes,
-      status: 'Pendente',
+      status: 'Em Andamento',
       createdAt: new Date().toISOString(),
     }
 
@@ -156,6 +162,10 @@ export const useRestaurantStore = create<RestaurantStore>()((set, get) => ({
     const order = get().orders.find((candidate) => candidate.id === orderId)
     if (!order || order.status === 'Cancelado') {
       throw new Error(`Pedido ativo não encontrado: ${orderId}`)
+    }
+
+    if (!allowedTransitions[order.status].includes(status)) {
+      throw new Error(`Transição inválida: ${order.status} → ${status}`)
     }
 
     set((state) => ({
