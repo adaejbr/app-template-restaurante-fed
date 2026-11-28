@@ -57,6 +57,14 @@ const createItems = (
       throw new Error(`Produto não encontrado: ${item.productId}`)
     }
 
+    if (product.stockQuantity <= 0) {
+      throw new Error('O produto está fora de estoque.')
+    }
+
+    if (product.stockQuantity < item.quantity) {
+      throw new Error('Não há quantidade suficiente do produto em estoque.')
+    }
+
     return {
       id: createId('item'),
       productId: product.id,
