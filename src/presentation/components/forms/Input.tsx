@@ -12,7 +12,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, variant = 'primary', size = 2, loading, error, disabled, children, ...props }, ref) => {
     
-    const baseStyles = 'inline-flex my-2 mx-2 items-center justify-center font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
+    const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
 
     const inputVariants = {
       primary: 'bg-gray-300 text-text-inverse hover:bg-primary-600 focus-visible:ring-primary-500',

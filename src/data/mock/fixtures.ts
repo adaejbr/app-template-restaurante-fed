@@ -120,21 +120,25 @@ export const mockCustomers: Customer[] = [
     id: 'customer-final',
     name: 'Consumidor Final',
     phone: '',
+    idNumber: '123.456.876-52'
   },
   {
     id: 'customer-ana',
     name: 'Ana Ribeiro',
     phone: '(11) 99999-1001',
+    idNumber: '132.456.452-44'
   },
   {
     id: 'customer-bruno',
     name: 'Bruno Costa',
     phone: '(11) 99999-1002',
+    idNumber: '123.654.756-10'
   },
   {
     id: 'customer-clara',
     name: 'Clara Martins',
     phone: '(11) 99999-1003',
+    idNumber: '123.456.525-90'
   },
 ]
 
