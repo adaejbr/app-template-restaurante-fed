@@ -1,5 +1,6 @@
 import type { Ref } from 'react'
 import { Input } from '@/presentation/components/forms/Input'
+import { Button } from '@/presentation/components/ui'
 import { cn } from '@/shared/utils/cn'
 import { NO_AREA, tableStatuses } from '../model'
 import { tableStatusStyles } from '../statusStyles'
@@ -79,13 +80,14 @@ export function MesasFiltros({
             ))}
           </select>
           {hasFilters && (
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={clearFilters}
-              className="min-h-12 shrink-0 rounded-md px-2 text-caption text-text-muted focus-ring"
+              className="min-h-12 shrink-0 rounded-md px-2 text-caption font-normal text-text-muted focus-ring"
             >
               Limpar filtros
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -108,14 +110,15 @@ export function MesasFiltros({
             ? statusCounts[option as keyof typeof statusCounts]
             : statusCounts.all
           return (
-            <button
+            <Button
+              variant="unstyled"
               key={option}
               type="button"
               aria-pressed={selected}
               aria-controls="tables-grid"
               onClick={() => setFilter('status', option)}
               className={cn(
-                'min-h-12 whitespace-nowrap rounded-full border px-1 py-2 text-[11px] transition-colors focus-ring sm:text-caption',
+                'min-h-12 gap-1 whitespace-nowrap rounded-full border px-1 py-2 text-[11px] font-normal transition-colors focus-ring sm:text-caption',
                 selected
                   ? 'border-text-primary bg-text-primary font-medium text-background'
                   : cn(
@@ -129,7 +132,7 @@ export function MesasFiltros({
               )}
             >
               {label} <span className="tabular-nums">{count}</span>
-            </button>
+            </Button>
           )
         })}
       </div>

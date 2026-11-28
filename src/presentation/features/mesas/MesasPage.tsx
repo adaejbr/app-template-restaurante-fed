@@ -4,6 +4,12 @@ import { EmptyState } from '@/presentation/components/feedback/EmptyState'
 import { MesaCard } from './components/MesaCard'
 import { MesasFiltros } from './components/MesasFiltros'
 import { useMesas } from './hooks/useMesas'
+import {
+  ChevronRightIcon,
+  CloseIcon,
+  ReceiptIcon,
+  SearchIcon
+} from '@/shared/components/icons'
 
 export default function MesasPage() {
   const mesas = useMesas()
@@ -39,35 +45,18 @@ export default function MesasPage() {
         >
           Mesas
         </h1>
-        <button
+        <Button
+          variant="unstyled"
           ref={searchButtonRef}
           type="button"
           aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
           aria-expanded={searchOpen}
           aria-controls="mesas-search"
           onClick={() => setSearchOpen(!searchOpen)}
-          className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-text-secondary hover:bg-background-secondary focus-ring"
+          className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center gap-0 rounded-full p-0 text-text-secondary hover:bg-background-secondary focus-ring"
         >
-          <svg
-            aria-hidden="true"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          >
-            {searchOpen ? (
-              <path d="m6 6 12 12M6 18 18 6" />
-            ) : (
-              <>
-                <circle cx="10.5" cy="10.5" r="6.5" />
-                <path d="m16 16 4 4" />
-              </>
-            )}
-          </svg>
-        </button>
+          {searchOpen ? <CloseIcon /> : <SearchIcon />}
+        </Button>
       </header>
       <MesasFiltros
         {...mesas}
@@ -82,48 +71,24 @@ export default function MesasPage() {
           : 'mesas encontradas'}
       </p>
       {billTables.length > 0 && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           aria-label="Ver mesas pedindo conta"
           onClick={() => {
             mesas.setFilter('status', 'Pedindo a conta')
             headingRef.current?.focus({ preventScroll: true })
           }}
-          className="flex min-h-12 w-full items-center gap-2 rounded-lg border border-status-conta/20 bg-secondary-950/50 px-3 py-2 text-left text-caption text-status-conta focus-ring"
+          className="flex min-h-12 w-full items-center justify-start gap-2 rounded-lg border border-status-conta/20 bg-secondary-950/50 px-3 py-2 text-left text-caption font-normal text-status-conta focus-ring"
         >
-          <svg
-            aria-hidden="true"
-            className="shrink-0"
-            width="15"
-            height="17"
-            viewBox="0 0 16 18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          >
-            <path d="M3 2h10v14l-2.5-1.5L8 16l-2.5-1.5L3 16V2Z" />
-            <path d="M5.5 6h5M5.5 9h5" />
-          </svg>
+          <ReceiptIcon className="shrink-0" />
           <span className="min-w-0 flex-1">
             {billTables.length === 1
               ? `${billTables[0].name} pediu a conta`
               : `${billTables.length} mesas pedindo conta`}
           </span>
-          <svg
-            aria-hidden="true"
-            className="shrink-0"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m9 6 6 6-6 6" />
-          </svg>
-        </button>
+          <ChevronRightIcon className="shrink-0" />
+        </Button>
       )}
       <section aria-label="Mesas disponíveis">
         <div id="tables-grid" className="space-y-6">

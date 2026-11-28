@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { TableSummary } from '../model'
 import { tableStatusStyles } from '../statusStyles'
+import { ReceiptIcon } from '@/shared/components/icons'
 
 export function MesaCard({ table }: { table: TableSummary }) {
   const [pressed, setPressed] = useState(false)
@@ -31,19 +32,7 @@ export function MesaCard({ table }: { table: TableSummary }) {
           {number ?? table.name}
         </h2>
         {table.status === 'Pedindo a conta' && (
-          <svg
-            aria-hidden="true"
-            className="shrink-0 text-status-conta"
-            width="15"
-            height="17"
-            viewBox="0 0 16 18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          >
-            <path d="M3 2h10v14l-2.5-1.5L8 16l-2.5-1.5L3 16V2Z" />
-            <path d="M5.5 6h5M5.5 9h5" />
-          </svg>
+          <ReceiptIcon className="shrink-0 text-status-conta" />
         )}
       </div>
       <div className="mt-2 min-w-0">

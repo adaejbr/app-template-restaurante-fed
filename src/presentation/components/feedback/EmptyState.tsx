@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { EmptyStateIcon } from '@/shared/components/icons'
 
 interface EmptyStateProps {
   title: string
@@ -13,17 +14,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
         aria-hidden="true"
         className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-background-tertiary text-text-muted"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        >
-          <rect x="4" y="5" width="16" height="14" rx="3" />
-          <path d="M8 10h8M8 14h5" />
-        </svg>
+        <EmptyStateIcon />
       </div>
       <h2 className="text-heading-md">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-body-sm text-text-secondary">
