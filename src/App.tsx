@@ -1,8 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useEffect } from 'react'
-import { useAuthStore } from '@/core/stores'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
+import { CardapioPage } from './presentation/features/cardapio/pages/CardapioPage'
 
 const DocumentationRoute = () => {
   useEffect(() => {
@@ -14,14 +14,6 @@ const DocumentationRoute = () => {
   return null
 }
 
-const PrivateRoute = ({ element }: { element: React.ReactNode }) => {
-  const authStore = useAuthStore()
-  if (authStore.isAuthenticated) {
-    return <>{element}</>
-  } else {
-    return <Navigate to="/login" replace />
-  }
-}
 
 function App() {
   return (
@@ -33,6 +25,7 @@ function App() {
               <Route path="/documentacao" element={<DocumentationRoute />}/>
               {/* <Route path="/" element={ <PrivateRoute element={<DesignSystemPage />} />} />*/}
               <Route path="/" element={ <DesignSystemPage />}/>
+              <Route path="/cardapio" element={<CardapioPage />} />
             </Routes>
           </BrowserRouter>
         </div>
