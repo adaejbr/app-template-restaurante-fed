@@ -74,9 +74,8 @@ describe('mock local do restaurante', () => {
         { productId: 'product-soda', quantity: 2 },
       ],
     })
-    expect(order.status).toBe('Pendente')
+    expect(order.status).toBe('Em Andamento')
     expect(selectTabTotal(useRestaurantStore.getState(), tab.id)).toBe(45.5)
-    useRestaurantStore.getState().updateOrderStatus(order.id, 'Em Andamento')
 
     useRestaurantStore.getState().editOrder(order.id, {
       notes: 'Sem guardanapos.',
@@ -90,6 +89,12 @@ describe('mock local do restaurante', () => {
       useRestaurantStore.getState().orders.find((candidate) => candidate.id === order.id)
         ?.notes
     ).toBe('Sem guardanapos.')
+
+    useRestaurantStore.getState().updateOrderStatus(order.id, 'Pendente')
+    expect(
+      useRestaurantStore.getState().orders.find((candidate) => candidate.id === order.id)
+        ?.status
+    ).toBe('Pendente')
 
     const editedOrder = useRestaurantStore
       .getState()
@@ -126,5 +131,88 @@ describe('mock local do restaurante', () => {
     expect(selectOpenTabsTotal(useRestaurantStore.getState())).toBeGreaterThan(
       0
     )
+  })
+
+  it('valida regras de estoque, produto desativado, quantidade e pedido vazio', () => {
+    const tab = useRestaurantStore.getState().openTab({ tableId: 'table-1' })
+
+    expect(() =>
+      useRestaurantStore.getState().createOrder({
+        tabId: tab.id,
+        items: [],
+      })
+    ).toThrow('O pedido precisa ter pelo menos um item.')
+
+    expect(() =>
+      useRestaurantStore.getState().createOrder({
+        tabId: tab.id,
+        items: [{ productId: 'product-burger', quantity: 0 }],
+      })
+    ).toThrow('A quantidade do item deve ser maior que zero.')
+
+    expect(() =>
+      useRestaurantStore.getState().createOrder({
+        tabId: tab.id,
+        items: [{ productId: 'product-salad', quantity: 1 }],
+      })
+    ).toThrow('O produto está fora de estoque.')
+
+    expect(() =>
+      useRestaurantStore.getState().createOrder({
+        tabId: tab.id,
+        items: [{ productId: 'product-pizza', quantity: 3 }],
+      })
+    ).toThrow('Não há quantidade suficiente do produto em estoque.')
+
+    useRestaurantStore.setState((state) => ({
+      products: state.products.map((product) =>
+        product.id === 'product-burger'
+          ? { ...product, active: false }
+          : product
+      ),
+    }))
+
+    expect(() =>
+      useRestaurantStore.getState().createOrder({
+        tabId: tab.id,
+        items: [{ productId: 'product-burger', quantity: 1 }],
+      })
+    ).toThrow('O produto está desativado.')
+  })
+
+  it('respeita transições de status e bloqueia edição em Pendente ou Entregue', () => {
+    const tab = useRestaurantStore.getState().openTab({ tableId: 'table-1' })
+    const order = useRestaurantStore.getState().createOrder({
+      tabId: tab.id,
+      items: [{ productId: 'product-burger', quantity: 1 }],
+    })
+
+    expect(() =>
+      useRestaurantStore.getState().updateOrderStatus(order.id, 'Entregue')
+    ).toThrow('Transição inválida')
+
+    useRestaurantStore.getState().updateOrderStatus(order.id, 'Pendente')
+
+    expect(() =>
+      useRestaurantStore.getState().editOrder(order.id, {
+        notes: 'Tentativa em Pendente',
+      })
+    ).toThrow(`Pedido editável não encontrado: ${order.id}`)
+
+    expect(() =>
+      useRestaurantStore.getState().updateOrderStatus(order.id, 'Em Andamento')
+    ).toThrow('Transição inválida')
+
+    useRestaurantStore.getState().updateOrderStatus(order.id, 'Entregue')
+
+    expect(() =>
+      useRestaurantStore.getState().editOrder(order.id, {
+        notes: 'Tentativa em Entregue',
+      })
+    ).toThrow(`Pedido editável não encontrado: ${order.id}`)
+
+    expect(() =>
+      useRestaurantStore.getState().updateOrderStatus(order.id, 'Pendente')
+    ).toThrow('Transição inválida')
   })
 })
