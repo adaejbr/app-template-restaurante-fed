@@ -43,25 +43,30 @@ export const CardapioFilters = ({
 }: CardapioFiltersProps) => {
   return (
     <div className="space-y-3">
-      {/* TODO: Campo de busca (RF023)
-          - <input type="search" value={searchTerm} onChange={...} />
-          - Botão opcional para limpar quando searchTerm não estiver vazio */}
-      <div className="relative">
+      <div className="relative flex items-center">
         <input
           type="search"
           value={searchTerm}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="Buscar no cardápio..."
           aria-label="Buscar no cardápio"
-          className="w-full min-h-11 rounded-md border border-border bg-background px-4 py-2 text-body-md text-text-primary"
+          className="w-full min-h-11 rounded-md border border-border bg-background px-4 py-2 pr-20 text-body-md text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         />
+
+        {searchTerm.length > 0 && (
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            aria-label="Limpar busca"
+            className="absolute right-1.5 min-h-9"
+            onClick={() => onSearchChange('')}
+          >
+            Limpar
+          </Button>
+        )}
       </div>
 
-      {/* TODO: Seletor de categorias (Mobile First - NFR003)
-          - Botão "Todas" (selectedCategoryId === null)
-          - Mapear categories renderizando um Button por categoria
-          - Alternar variant entre 'primary' (selecionada) e 'outline'
-          - Passar aria-pressed para acessibilidade */}
       <div
         className="flex gap-2 overflow-x-auto pb-1"
         role="group"
