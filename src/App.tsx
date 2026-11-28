@@ -1,10 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
 import BottomNavigation from '@/presentation/components/navigation/BottomNavigation'
 import { useEffect } from 'react'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
 import HomePage from './presentation/features/dashboard/HomePage'
-import CardapioPage from '@/presentation/features/cardapio/CardapioPage'
+import {CardapioPage} from '@/presentation/features/cardapio/pages/CardapioPage'
 
 
 const DocumentationRoute = () => {
@@ -17,14 +17,6 @@ const DocumentationRoute = () => {
   return null
 }
 
-const PrivateRoute = ({ element }: { element: React.ReactNode }) => {
-  const authStore = useAuthStore()
-  if (authStore.isAuthenticated) {
-    return <>{element}</>
-  } else {
-    return <Navigate to="/login" replace />
-  }
-}
 function DashboardLayout() {
   return (
     <div className="pb-20">
