@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
 import MesasPage from '@/presentation/features/mesas/MesasPage'
+import { CardapioPage } from '@/presentation/features/cardapio/pages/CardapioPage'
 import { cn } from '@/shared/utils/cn'
 
 const DocumentationRoute = () => {
@@ -107,6 +108,7 @@ function AppContent() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/documentacao" element={<DocumentationRoute />} />
             <Route path="/mesas" element={<MesasPage />} />
+            <Route path="/cardapio" element={<CardapioPage />} />
             <Route path="/" element={<DesignSystemPage />} />
           </Routes>
         </main>
