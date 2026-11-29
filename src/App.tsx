@@ -4,6 +4,8 @@ import { useEffect } from 'react'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
 import HomePage from './presentation/features/dashboard/HomePage'
+import MesasPage from '@/presentation/features/mesas/MesasPage'
+import PedidosPage from '@/presentation/pages/PedidosPage'
 import {CardapioPage} from '@/presentation/features/cardapio/pages/CardapioPage'
 
 
@@ -31,7 +33,7 @@ function DashboardLayout() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-background text-text-primary p-8">
+    <div className="min-h-screen bg-background text-text-primary p-4 sm:p-8">
       <div className="max-w-4xl mx-auto space-y-12">
           <BrowserRouter>
             <Routes>
@@ -41,6 +43,8 @@ function App() {
               <Route element={<DashboardLayout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/cardapio" element={<CardapioPage />} />
+                <Route path="/mesas" element={<MesasPage />} />
+                <Route path="/pedidos" element={<PedidosPage />} />
               </Route>
               <Route path="/design-system" element={ <DesignSystemPage />}/>
             </Routes>
