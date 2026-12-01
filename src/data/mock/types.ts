@@ -85,6 +85,7 @@ export interface Customer {
   id: string
   name: string
   phone: string
+  idNumber: string
 }
 
 export interface PaymentMethod {
