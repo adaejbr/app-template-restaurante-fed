@@ -1,4 +1,3 @@
-import React from 'react'
 import { Button } from '@/presentation/components/ui'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -6,6 +5,7 @@ import { z } from 'zod'
 import { axiosInstance } from '@/core/api'
 import { useAuthStore } from '@/core/stores'
 import { Input } from '../components/forms/Input'
+import ModalComanda from '../features/comandas/ModalComanda'
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
