@@ -7,6 +7,7 @@ import { CardapioPage } from '@/presentation/features/cardapio/pages/CardapioPag
 import FechamentoComandaDemoPage from '@/presentation/pages/FechamentoComandaDemoPage'
 import PedidosPage from '@/presentation/pages/PedidosPage'
 import { AppHeader } from '@/presentation/components/layout/AppHeader'
+import ModalComandaDemo from '@/presentation/pages/ModalComandaDemo'
 
 const DocumentationRoute = () => {
   useEffect(() => {
@@ -36,6 +37,7 @@ function AppContent() {
         >
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/modalcomanda" element={<ModalComandaDemo />} />
             <Route path="/documentacao" element={<DocumentationRoute />} />
             <Route path="/mesas" element={<MesasPage />} />
             <Route path="/cardapio" element={<CardapioPage />} />
