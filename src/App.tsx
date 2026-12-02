@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useAuthStore } from '@/core/stores'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
+import MesaComandasPage from '@/presentation/pages/MesaComandasPage'
 
 const DocumentationRoute = () => {
   useEffect(() => {
@@ -33,6 +34,7 @@ function App() {
               <Route path="/documentacao" element={<DocumentationRoute />}/>
               {/* <Route path="/" element={ <PrivateRoute element={<DesignSystemPage />} />} />*/}
               <Route path="/" element={ <DesignSystemPage />}/>
+              <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
             </Routes>
           </BrowserRouter>
         </div>
