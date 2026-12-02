@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { EmptyStateIcon } from '@/shared/components/icons'
+import { Inbox } from 'lucide-react'
 
 interface EmptyStateProps {
   title: string
@@ -14,7 +14,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
         aria-hidden="true"
         className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-background-tertiary text-text-muted"
       >
-        <EmptyStateIcon />
+        <Inbox size={24} strokeWidth={1.5} />
       </div>
       <h2 className="text-heading-md">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-body-sm text-text-secondary">

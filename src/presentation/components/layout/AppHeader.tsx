@@ -1,10 +1,10 @@
 import { Link, NavLink } from 'react-router-dom'
-import { PaletteIcon, TablesIcon } from '@/shared/components/icons'
+import { LayoutGrid, Palette } from 'lucide-react'
 import { cn } from '@/shared/utils/cn'
 
 const navigation = [
-  { to: '/mesas', label: 'Mesas', Icon: TablesIcon },
-  { to: '/', label: 'Design system', Icon: PaletteIcon }
+  { to: '/mesas', label: 'Mesas', Icon: LayoutGrid },
+  { to: '/', label: 'Design system', Icon: Palette }
 ]
 
 export function AppHeader() {
@@ -46,7 +46,7 @@ export function AppHeader() {
                 )
               }
             >
-              <Icon className="sm:hidden" />
+              <Icon size={20} strokeWidth={1.5} className="sm:hidden" />
               <span className="hidden sm:inline">{label}</span>
             </NavLink>
           ))}

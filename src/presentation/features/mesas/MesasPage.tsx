@@ -4,12 +4,7 @@ import { EmptyState } from '@/presentation/components/feedback/EmptyState'
 import { MesaCard } from './components/MesaCard'
 import { MesasFiltros } from './components/MesasFiltros'
 import { useMesas } from './hooks/useMesas'
-import {
-  ChevronRightIcon,
-  CloseIcon,
-  ReceiptIcon,
-  SearchIcon
-} from '@/shared/components/icons'
+import { ChevronRight, Receipt, Search, X } from 'lucide-react'
 
 export default function MesasPage() {
   const mesas = useMesas()
@@ -55,7 +50,11 @@ export default function MesasPage() {
           onClick={() => setSearchOpen(!searchOpen)}
           className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center gap-0 rounded-full p-0 text-text-secondary hover:bg-background-secondary focus-ring"
         >
-          {searchOpen ? <CloseIcon /> : <SearchIcon />}
+          {searchOpen ? (
+            <X size={22} strokeWidth={1.8} />
+          ) : (
+            <Search size={22} strokeWidth={1.8} />
+          )}
         </Button>
       </header>
       <MesasFiltros
@@ -81,13 +80,13 @@ export default function MesasPage() {
           }}
           className="flex min-h-12 w-full items-center justify-start gap-2 rounded-lg border border-status-conta/20 bg-secondary-950/50 px-3 py-2 text-left text-caption font-normal text-status-conta focus-ring"
         >
-          <ReceiptIcon className="shrink-0" />
+          <Receipt size={16} strokeWidth={1.5} className="shrink-0" />
           <span className="min-w-0 flex-1">
             {billTables.length === 1
               ? `${billTables[0].name} pediu a conta`
               : `${billTables.length} mesas pedindo conta`}
           </span>
-          <ChevronRightIcon className="shrink-0" />
+          <ChevronRight size={16} strokeWidth={1.8} className="shrink-0" />
         </Button>
       )}
       <section aria-label="Mesas disponíveis">

@@ -1,8 +1,0 @@
-export { default as ChevronRightIcon } from './ChevronRightIcon'
-export { default as CloseIcon } from './CloseIcon'
-export { default as EmptyStateIcon } from './EmptyStateIcon'
-export { default as LoadingIcon } from './LoadingIcon'
-export { default as PaletteIcon } from './PaletteIcon'
-export { default as ReceiptIcon } from './ReceiptIcon'
-export { default as SearchIcon } from './SearchIcon'
-export { default as TablesIcon } from './TablesIcon'
