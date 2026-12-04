@@ -19,12 +19,12 @@ Na aplicação, use também a rota [`/documentacao`](http://localhost:5173/docum
 | Estrutura React | Implementada | Projeto criado com Vite, React, TypeScript e Tailwind CSS |
 | Login | Protótipo implementado | Formulário com validação existe; fluxo com API ainda depende do back-end |
 | Autenticação | Protótipo implementado | Estado persistido com Zustand e envio de token no Axios |
-| Roteamento | Base implementada | Páginas de login e design system; proteção de rota preparada |
+| Roteamento | Mapa integrado | Mapa em `/mesas`, login e design system |
 | Dados mockados | Base implementada | Fixtures e operações locais compartilhadas em `src/data/mock/` |
-| Mapa de mesas | Não implementado | Existe apenas no protótipo |
+| Mapa de mesas | Implementado com mocks | `/mesas`: mesas ativas, identificação, área, status, contagens, busca e filtros |
 | Comandas e pedidos | Não implementados | Requisitos e protótipos estão documentados |
 | Estoque | Não implementado | Identidade visual e estados estão definidos |
-| Testes automatizados | Ainda não configurados no projeto | Vitest e Testing Library estão instalados, mas não há script nem testes |
+| Testes automatizados | Configurados para o mapa | `npm test` valida regras, filtros e atualização do estado compartilhado |
 
 ## Protótipos
 
@@ -92,14 +92,15 @@ Não é necessário executar `npm install` novamente enquanto as dependências n
 | `npm run build` | Verifica o TypeScript e gera os arquivos de produção |
 | `npm run preview` | Exibe localmente a versão gerada pelo build |
 | `npm run lint` | Procura problemas no código com Oxlint |
+| `npm test` | Valida as regras e os filtros do mapa de mesas |
 | `npm run build && npm run preview` | Valida a compilação e abre uma prévia da versão final |
 
 ### Testes
 
-Vitest e Testing Library já estão instalados. Como ainda não existe script `test` nem arquivos de teste no projeto, execute testes adicionados pelo terminal com:
+Execute os testes do mapa com Vitest e Testing Library:
 
 ```bash
-npx vitest run
+npm test
 ```
 
 Para acompanhar testes enquanto desenvolve:
@@ -126,7 +127,7 @@ Edite categorias, produtos, mesas, clientes, formas de pagamento, comandas e ped
 
 Use `useRestaurantStore` de `src/data/mock` para ler e alterar os dados compartilhados. As operações cobrem abertura e fechamento de comandas, pedidos, status e cancelamentos. Os seletores em `src/data/mock/selectors.ts` calculam totais, contagem de comandas, estados de mesa e disponibilidade de estoque.
 
-O estado é compartilhado durante a sessão e não é persistido. `resetDemoData()` restaura as fixtures. Essa camada não faz chamadas HTTP e não substitui nem integra as telas operacionais, ainda não implementadas.
+O estado é compartilhado durante a sessão e não é persistido. `resetDemoData()` restaura as fixtures. O mapa em `/mesas` consome essa fonte e acompanha alterações nas comandas feitas pelas operações existentes do mock, sem chamadas HTTP. As mesas possuem `active` e `area` opcional; busca e filtros não alteram os dados. A busca aceita identificação da mesa ou nome/CPF de cliente com comanda ativa, incluindo CPF com ou sem máscara; os CPFs nas fixtures são exemplos fictícios.
 
 ## Estrutura principal
 
@@ -215,7 +216,7 @@ Exemplo:
 
 ### Roteamento
 
-Rotas ficam em `src/App.tsx`. A rota protegida está preparada com `PrivateRoute`, mas a página inicial permanece pública enquanto o fluxo de autenticação não está concluído.
+Rotas ficam em `src/App.tsx`. O mapa de mesas está em `/mesas`; a página inicial permanece pública com o design system.
 
 Nomes de rota devem usar palavras em minúsculas, como `/login`, `/mesas` e `/comandas`.
 
