@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { COMANDAS_MOCK, type ComandaMock } from '@/data/mock/comandasMock';
 import { ComandaCard } from '@/presentation/features/comandas/components/ComandaCard';
+import { Button } from '@/presentation/components/ui/Button';
+import { Input } from '@/presentation/components/forms/Input';
 
 export default function MesaComandasPage() {
   const { mesaId = '5' } = useParams();
@@ -48,7 +50,7 @@ export default function MesaComandasPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-md md:max-w-3xl space-y-6 pb-10">
+    <main className="mx-auto w-full max-w-md space-y-6 pb-10 md:max-w-3xl">
       {/* Cabeçalho da Mesa */}
       <header className="flex items-center justify-between border-b border-zinc-800 pb-4">
         <div>
@@ -58,42 +60,43 @@ export default function MesaComandasPage() {
           </p>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="primary"
+          className=" text-black"
           onClick={() => setModalAberto(true)}
-          className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
         >
           + Nova Comanda
-        </button>
+        </Button>
       </header>
 
       {/* Modal simples para abrir comanda (RF014) */}
       {modalAberto && (
         <section className="rounded-xl border border-zinc-700 bg-zinc-900 p-4">
           <form onSubmit={handleCriarComanda} className="space-y-3">
-            <h2 className="font-semibold">Abrir Nova Comanda na Mesa {mesaId}</h2>
-            <input
+            <h2 className="font-semibold">
+              Abrir Nova Comanda na Mesa {mesaId}
+            </h2>
+            <Input
               type="text"
               autoFocus
               placeholder="Nome, CPF ou Telefone (deixe vazio para Não Cadastrado)"
               value={novoCliente}
               onChange={(e) => setNovoCliente(e.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white"
+              className="w-full"
             />
             <div className="flex justify-end gap-2">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => setModalAberto(false)}
-                className="rounded-lg px-3 py-1.5 text-sm text-zinc-400 hover:text-white"
               >
                 Cancelar
-              </button>
-              <button
-                type="submit"
-                className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500"
-              >
+              </Button>
+              <Button type="submit" variant="success" size="sm">
                 Confirmar
-              </button>
+              </Button>
             </div>
           </form>
         </section>
@@ -102,7 +105,9 @@ export default function MesaComandasPage() {
       {/* EmptyState quando não há comandas */}
       {comandasDaMesa.length === 0 ? (
         <div className="rounded-xl border border-dashed border-zinc-700 p-10 text-center">
-          <p className="text-lg font-medium">Nenhuma comanda aberta nesta mesa</p>
+          <p className="text-lg font-medium">
+            Nenhuma comanda aberta nesta mesa
+          </p>
           <p className="mt-1 text-sm text-zinc-400">
             Abra uma comanda para começar a lançar pedidos.
           </p>
@@ -111,19 +116,21 @@ export default function MesaComandasPage() {
         /* Lista de Comandas Ativas */
         <div className="grid gap-4 md:grid-cols-2">
           {comandasDaMesa.map((comanda) => {
-  const total = calcularTotalComanda(comanda);
+            const total = calcularTotalComanda(comanda);
 
-        return (
-            <ComandaCard
-            key={comanda.id}
-            comanda={comanda}
-            total={total}
-            onNovoPedido={(comandaId) =>
-                navigate(`/mesas/${mesaId}/comandas/${comandaId}/pedidos/novo`)
-            }
-            />
-        );
-        })}
+            return (
+              <ComandaCard
+                key={comanda.id}
+                comanda={comanda}
+                total={total}
+                onNovoPedido={(comandaId) =>
+                  navigate(
+                    `/mesas/${mesaId}/comandas/${comandaId}/pedidos/novo`
+                  )
+                }
+              />
+            );
+          })}
         </div>
       )}
     </main>

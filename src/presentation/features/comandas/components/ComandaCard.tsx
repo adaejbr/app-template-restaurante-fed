@@ -1,4 +1,5 @@
 import { type ComandaMock } from '@/data/mock/comandasMock';
+import { Button } from '@/presentation/components/ui/Button';
 
 interface ComandaCardProps {
   comanda: ComandaMock;
@@ -76,13 +77,14 @@ export function ComandaCard({
 
       {/* Ações da Comanda (RF015) */}
       <div className="flex gap-2 pt-2">
-        <button
+        <Button
           type="button"
+          variant="secondary"
+          className="w-full text-black"
           onClick={() => onNovoPedido(comanda.id)}
-          className="w-full rounded-lg bg-zinc-800 py-2 text-sm font-medium text-white hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
         >
           + Novo Pedido
-        </button>
+        </Button>
       </div>
     </article>
   );
