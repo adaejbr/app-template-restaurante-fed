@@ -53,13 +53,14 @@ const config: Config = {
           secondary: '#CBD5E1',
           muted: '#94A3B8',
           inverse: '#1E1E24',
+          info: '#93C5FD',
         },
 
-        // Status das Mesas (do protótipo)
+        // Status das mesas
         status: {
           livre: '#22C55E',
           ocupada: '#3B82F6',
-          conta: '#F97316',
+          conta: '#FFB703',
           reservada: '#8B5CF6',
         },
 

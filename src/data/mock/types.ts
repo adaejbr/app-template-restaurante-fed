@@ -79,6 +79,8 @@ export interface DiningTable {
   id: string
   name: string
   seats: number
+  area?: string | null
+  active: boolean
 }
 
 export interface Customer {
