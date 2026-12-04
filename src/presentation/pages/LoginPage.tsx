@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { axiosInstance } from '@/core/api'
 import { useAuthStore } from '@/core/stores'
 import { Input } from '../components/forms/Input'
+import ModalComanda from '../features/comandas/ModalComanda'
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
