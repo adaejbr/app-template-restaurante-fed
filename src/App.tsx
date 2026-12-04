@@ -45,6 +45,8 @@ function AppContent() {
             <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
             <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
             <Route path="/cardapio" element={<CardapioPage />} />
+            <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
+            <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
             <Route path="/comandas" element={<FechamentoComandaDemoPage />} />
             <Route path="/pedidos" element={<PedidosPage />} />
             <Route path="/" element={<DesignSystemPage />} />
