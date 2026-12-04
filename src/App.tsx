@@ -2,9 +2,11 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useEffect } from 'react'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
+import MesasPage from '@/presentation/features/mesas/MesasPage'
+import { CardapioPage } from '@/presentation/features/cardapio/pages/CardapioPage'
 import FechamentoComandaDemoPage from '@/presentation/pages/FechamentoComandaDemoPage'
 import PedidosPage from '@/presentation/pages/PedidosPage'
-import { CardapioPage } from './presentation/features/cardapio/pages/CardapioPage'
+import { AppHeader } from '@/presentation/components/layout/AppHeader'
 import ModalComandaDemo from '@/presentation/pages/ModalComandaDemo'
 import MesaComandasPage from '@/presentation/pages/MesaComandasPage'
 import NovoPedidoPage from '@/presentation/pages/NovoPedidoPage'
@@ -19,29 +21,44 @@ const DocumentationRoute = () => {
   return null
 }
 
-
-function App() {
+function AppContent() {
   return (
-    <div className="min-h-screen bg-background text-text-primary p-4 sm:p-8">
-      <div className="max-w-4xl mx-auto space-y-12">
-          <BrowserRouter>
-            <Routes>
-              <Route path="/login" element={<LoginPage />}/>
-              <Route path="/modalcomanda" element={<ModalComandaDemo />}/>
-              <Route path="/documentacao" element={<DocumentationRoute />}/>
-              <Route path="/comandas" element={<FechamentoComandaDemoPage />}/>
-              <Route path="/pedidos" element={<PedidosPage />}/>
-              {/* <Route path="/" element={ <PrivateRoute element={<DesignSystemPage />} />} />*/}
-              <Route path="/" element={ <DesignSystemPage />}/>
-              <Route path="/cardapio" element={<CardapioPage />} />
-              <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
-              <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
-              <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
-            </Routes>
-          </BrowserRouter>
-        </div>
-    </div>
+    <>
+      <a
+        href="#main-content"
+        className="sr-only z-50 rounded-md bg-secondary-500 p-3 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Pular para o conteúdo
+      </a>
+      <div className="min-h-screen bg-background text-text-primary">
+        <AppHeader />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
+        >
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/modalcomanda" element={<ModalComandaDemo />} />
+            <Route path="/documentacao" element={<DocumentationRoute />} />
+            <Route path="/mesas" element={<MesasPage />} />
+            <Route path="/cardapio" element={<CardapioPage />} />
+            <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
+            <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
+            <Route path="/comandas" element={<FechamentoComandaDemoPage />} />
+            <Route path="/pedidos" element={<PedidosPage />} />
+            <Route path="/" element={<DesignSystemPage />} />
+          </Routes>
+        </main>
+      </div>
+    </>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+}
