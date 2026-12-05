@@ -1,9 +1,13 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
+import BottomNavigation from '@/presentation/components/navigation/BottomNavigation'
 import { useEffect } from 'react'
 import LoginPage from '@/presentation/pages/LoginPage'
 import DesignSystemPage from '@/presentation/pages/DesignSystemPage'
+import HomePage from './presentation/features/dashboard/HomePage'
 import MesasPage from '@/presentation/features/mesas/MesasPage'
-import { CardapioPage } from '@/presentation/features/cardapio/pages/CardapioPage'
+import PedidosPage from '@/presentation/pages/PedidosPage'
+import {CardapioPage} from '@/presentation/features/cardapio/pages/CardapioPage'
+
 import FechamentoComandaDemoPage from '@/presentation/pages/FechamentoComandaDemoPage'
 import PedidosPage from '@/presentation/pages/PedidosPage'
 import { AppHeader } from '@/presentation/components/layout/AppHeader'
@@ -17,6 +21,15 @@ const DocumentationRoute = () => {
   }, [])
 
   return null
+}
+
+function DashboardLayout() {
+  return (
+    <div className="pb-20">
+      <Outlet />
+      <BottomNavigation />
+    </div>
+  )
 }
 
 function AppContent() {
@@ -39,11 +52,15 @@ function AppContent() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/modalcomanda" element={<ModalComandaDemo />} />
             <Route path="/documentacao" element={<DocumentationRoute />} />
-            <Route path="/mesas" element={<MesasPage />} />
-            <Route path="/cardapio" element={<CardapioPage />} />
             <Route path="/comandas" element={<FechamentoComandaDemoPage />} />
-            <Route path="/pedidos" element={<PedidosPage />} />
-            <Route path="/" element={<DesignSystemPage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
+
+            <Route element={<DashboardLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/cardapio" element={<CardapioPage />} />
+              <Route path="/mesas" element={<MesasPage />} />
+              <Route path="/pedidos" element={<PedidosPage />} />
+            </Route>
           </Routes>
         </main>
       </div>

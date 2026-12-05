@@ -5,6 +5,7 @@ import { useCardapioFilter } from '../hooks/useCardapioFilter';
 import { CardapioEmptyState } from '../components/CardapioEmptyState';
 import { CategoryTabs } from '../components/CategoryTabs';
 import { ProductCard } from '../components/ProductCard';
+import { mockCategories, mockProducts } from '@/data/mock';
 import type { Product, Tab } from '../../../../domain/entities';
 import {
   DEMO_OUT_OF_STOCK_ID,
@@ -13,8 +14,11 @@ import {
   MOCK_SELECTED_TAB,
 } from '@/data/mock/cardapioMock.ts';
 
+const cardapioCategories = [...MOCK_CATEGORIES, ...mockCategories];
+const cardapioProducts = [...MOCK_PRODUCTS, ...mockProducts];
+
 export const CardapioPage: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>(MOCK_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(cardapioProducts);
   const [selectedTab] = useState<Tab | null>(MOCK_SELECTED_TAB);
 
   const {
@@ -26,7 +30,7 @@ export const CardapioPage: React.FC = () => {
     setSearchTerm,
     clearSearch,
   } = useCardapioFilter({
-    categories: MOCK_CATEGORIES,
+    categories: cardapioCategories,
     products,
     demoOutOfStockProductId: DEMO_OUT_OF_STOCK_ID,
   });

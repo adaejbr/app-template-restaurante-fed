@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { TableSummary } from '../model'
 import { tableStatusStyles } from '../statusStyles'
-import { Receipt } from 'lucide-react'
+import { ReceiptIcon } from '@/shared/components/icons'
 
 export function MesaCard({ table }: { table: TableSummary }) {
   const [pressed, setPressed] = useState(false)
@@ -32,7 +32,7 @@ export function MesaCard({ table }: { table: TableSummary }) {
           {number ?? table.name}
         </h2>
         {table.status === 'Pedindo a conta' && (
-          <Receipt size={16} strokeWidth={1.5} className="shrink-0 text-status-conta" />
+          <ReceiptIcon className="shrink-0 text-status-conta" />
         )}
       </div>
       <div className="mt-2 min-w-0">
