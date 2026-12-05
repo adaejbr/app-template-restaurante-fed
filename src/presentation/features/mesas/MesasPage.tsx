@@ -10,6 +10,7 @@ import {
   ReceiptIcon,
   SearchIcon
 } from '@/shared/components/icons'
+import { ChevronRight, Receipt, Search, X } from 'lucide-react'
 
 export default function MesasPage() {
   const mesas = useMesas()

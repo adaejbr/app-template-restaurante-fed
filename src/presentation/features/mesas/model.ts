@@ -16,7 +16,7 @@ export const tableStatuses: TableStatus[] = [
 export interface TableSummary extends DiningTable {
   status: TableStatus
   activeTabCount: number
-  customers: Pick<Customer, 'name' | 'cpf'>[]
+  customers: Pick<Customer, 'name' | 'idNumber'>[]
 }
 
 const collator = new Intl.Collator('pt-BR', {
@@ -47,7 +47,7 @@ export function getTableSummaries(
               activeTabCount: activeTabs.length,
               customers: state.customers
                 .filter((customer) => customerIds.has(customer.id))
-                .map(({ name, cpf }) => ({ name, cpf }))
+                .map(({ name, idNumber }) => ({ name, idNumber }))
             }
           ]
         : []
@@ -74,7 +74,7 @@ export function filterTables(
           (customer) =>
             normalize(customer.name).includes(normalizedQuery) ||
             Boolean(
-              cpfQuery && customer.cpf?.replace(/\D/g, '').includes(cpfQuery)
+              cpfQuery && customer.idNumber?.replace(/\D/g, '').includes(cpfQuery)
             )
         )) &&
       (!area || (table.area?.trim() || NO_AREA) === area) &&
