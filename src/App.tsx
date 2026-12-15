@@ -12,6 +12,8 @@ import FechamentoComandaDemoPage from '@/presentation/pages/FechamentoComandaDem
 import PedidosPage from '@/presentation/pages/PedidosPage'
 import { AppHeader } from '@/presentation/components/layout/AppHeader'
 import ModalComandaDemo from '@/presentation/pages/ModalComandaDemo'
+import MesaComandasPage from '@/presentation/pages/MesaComandasPage'
+import NovoPedidoPage from '@/presentation/pages/NovoPedidoPage'
 
 const DocumentationRoute = () => {
   useEffect(() => {
@@ -52,6 +54,12 @@ function AppContent() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/modalcomanda" element={<ModalComandaDemo />} />
             <Route path="/documentacao" element={<DocumentationRoute />} />
+            <Route path="/mesas" element={<MesasPage />} />
+            <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
+            <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
+            <Route path="/cardapio" element={<CardapioPage />} />
+            <Route path="/mesas/:mesaId/comandas" element={<MesaComandasPage />} />
+            <Route path="/mesas/:mesaId/comandas/:comandaId/pedidos/novo" element={<NovoPedidoPage />} />
             <Route path="/comandas" element={<FechamentoComandaDemoPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
 
